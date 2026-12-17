@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: api-gateway
+server:
+  port: 8080
+gateway:
+  rate-limit-capacity: 60
+  rate-limit-refill-per-second: 10
+  routes:
+    /api/auth: http://localhost:8081
+    /api/inventory: http://localhost:8082
+    /api/orders: http://localhost:8083
