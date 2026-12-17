@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: auth-service
+  datasource:
+    # Embedded H2 file database owned by this service only.
+    # Swap the URL, driver and dialect for PostgreSQL in production;
+    # no code changes are needed (see README).
+    url: jdbc:h2:file:./data/auth-db;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+server:
+  port: 8081
+app:
+  jwt:
+    # Override with the JWT_SECRET environment variable outside local dev.
+    secret: ${JWT_SECRET:local-dev-secret-change-me-32-chars-minimum}
+    ttl-seconds: 3600
