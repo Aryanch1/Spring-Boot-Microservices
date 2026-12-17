@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: order-service
+  datasource:
+    # This service owns its database. H2 file locally; PostgreSQL in
+    # production by changing url/driver/dialect only (see README).
+    url: jdbc:h2:file:./data/order-db;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+server:
+  port: 8083
+app:
+  jwt:
+    secret: ${JWT_SECRET:local-dev-secret-change-me-32-chars-minimum}
+  inventory:
+    # Direct service-to-service address. Point this at the gateway
+    # (http://localhost:8080/api/inventory) to route through it instead.
+    base-url: ${INVENTORY_URL:http://localhost:8082}
